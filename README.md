@@ -1,55 +1,86 @@
-# Ejercicio 2 - Sistema de Inscripcion (Base del proyecto)
+# Ejercicio 2: Sistema de Inscripcion (Avanzado)
 
-Este repositorio es una plantilla para practicar Git Flow con manejo de conflicto y estrategia de `hotfix/*`.
+Guia practica para trabajar Git con `feature/*`, conflicto intencional y estrategia de `hotfix/*`.
 
-## Objetivo
+## 1) Objetivo
 
-Desarrollar funcionalidades de inscripcion academica mediante ramas `feature/*` y aplicar una correccion urgente con `hotfix/*`, respetando el orden correcto de integracion.
+Desarrollar funcionalidades de inscripcion academica y aplicar una correccion urgente respetando el orden correcto de integracion.
 
-## Punto de partida
-
-- Proyecto Java base en `src/GestorAcademico.java` y `src/Main.java`.
-- El codigo inicial **no resuelve el ejercicio**; solo define el marco para que el equipo lo implemente.
-- El conflicto intencional debe ocurrir en el metodo compartido de `GestorAcademico.java` con firma predefinida.
-
-## Ramas obligatorias
+Ramas esperadas:
 
 - `main`
 - `develop`
 - 3 ramas `feature/*`
 - 1 rama `hotfix/*`
 
-Ejemplo de nombres validos para features y hotfix:
+## 2) Requisitos previos
 
+- Tener este repositorio clonado.
+- Tener Git instalado y configurado.
+- Saber crear ramas, hacer merges y resolver conflictos.
+
+## 3) Consigna del ejercicio
+
+Debes completar la logica del sistema partiendo de `src/GestorAcademico.java` y `src/Main.java`.
+
+### Que si debes hacer
+
+- Implementar funcionalidades en ramas `feature/*`.
+- Integrar las features en `develop`.
+- Crear y aplicar una correccion urgente en `hotfix/*`.
+- Respetar el flujo correcto de hotfix hacia `main` y `develop`.
+
+### Que no debes hacer
+
+- No mergear features directo a `main`.
+- No crear hotfix desde `develop`.
+- No usar commits genericos.
+
+## 4) Ramas obligatorias
+
+Minimo esperado en el historial:
+
+- `main`
+- `develop`
 - `feature/alta-estudiantes`
 - `feature/gestion-cursos`
 - `feature/proceso-inscripcion`
 - `hotfix/correccion-cupos`
 
-## Flujo obligatorio
+Puedes usar otros nombres en `feature/*` y `hotfix/*`, pero deben ser claros y consistentes.
+
+## 5) Flujo de trabajo (paso a paso)
 
 1. Crear `develop` desde `main`.
 2. Crear cada `feature/*` desde `develop`.
-3. Mergear cada `feature/*` a `develop`.
-4. Crear `hotfix/*` desde `main`.
-5. Mergear `hotfix/*` a `main` primero.
-6. Luego mergear ese mismo `hotfix/*` a `develop`.
+3. Desarrollar y committear en cada `feature/*`.
+4. Mergear cada `feature/*` a `develop`.
+5. Crear `hotfix/*` desde `main`.
+6. Aplicar correccion urgente y committear en `hotfix/*`.
+7. Mergear `hotfix/*` a `main` primero.
+8. Mergear ese mismo `hotfix/*` a `develop` despues.
 
-## Regla critica de evaluacion
+## 6) Regla critica del hotfix (obligatoria)
 
-El hotfix **no debe viajar por `develop` antes de llegar a `main`**.
+El hotfix **debe llegar primero a `main` y luego a `develop`**.
 
-Si el historial muestra que el hotfix fue integrado primero en `develop`, el ejercicio no cumple la consigna.
+Si en el historial se ve que el hotfix paso primero por `develop`, la entrega no cumple la consigna.
 
-## Conflicto intencional (obligatorio)
+## 7) Conflicto intencional (obligatorio)
 
-Durante el desarrollo de features, varias ramas deben modificar el metodo compartido `procesarInscripcion(...)` en `GestorAcademico.java` para forzar conflicto de merge.
+El conflicto debe ocurrir en el metodo compartido:
 
-No se evalua evitarlo; se evalua resolverlo correctamente y mantener historial claro.
+- `procesarInscripcion(String estudianteId, String cursoId)`
+- Archivo: `src/GestorAcademico.java`
 
-## Convencion de commits (obligatoria)
+Para cumplir este punto:
 
-Formato:
+- Varias `feature/*` deben modificar las mismas lineas de ese metodo.
+- Debe quedar evidencia de resolucion en el historial.
+
+## 8) Convencion de commits (obligatoria)
+
+Formato obligatorio:
 
 `<tipo>(<scope>): <descripcion en imperativo>`
 
@@ -62,31 +93,42 @@ Tipos permitidos:
 - `test`
 - `chore`
 
-Ejemplos:
+### Ejemplos validos
 
 - `feat(inscripcion): agregar validacion de correlativas`
-- `fix(inscripcion): corregir control de cupos en comision`
-- `docs(readme): aclarar orden de merge para hotfix`
+- `fix(inscripcion): corregir control de cupos por comision`
+- `docs(readme): aclarar secuencia de hotfix`
 
-Reglas:
+### Ejemplos invalidos
 
-- Prohibido usar mensajes genericos (`update`, `misc`, `arreglo`).
-- Un commit representa un unico cambio logico.
-- Mantener consistencia de formato y lenguaje.
+- `update`
+- `misc`
+- `arreglo rapido`
 
-## Criterios de evaluacion del historial
+## 9) Errores que invalidan la entrega
 
-- Se respetan ramas y flujo solicitados.
-- Existe conflicto real en el metodo compartido y resolucion correcta.
-- El hotfix sale de `main`, llega primero a `main`, y luego a `develop`.
-- Commits cumplen convencion obligatoria.
-- Historial claro y trazable (`git log --graph`).
+- Crear `hotfix/*` desde `develop`.
+- Mergear `hotfix/*` a `develop` antes que a `main`.
+- Mergear `feature/*` directo a `main`.
+- No evidenciar conflicto/resolucion en `procesarInscripcion(...)`.
+- Commits fuera de convencion.
 
-## Entregable
+## 10) Entregable
 
-URL del fork con historial limpio y completo.
+URL del fork en GitHub con historial limpio y completo.
 
-## Comandos utiles de verificacion
+## 11) Checklist de autoevaluacion
+
+Antes de entregar, verifica:
+
+- Estan todas las ramas obligatorias.
+- El hotfix salio de `main`.
+- El hotfix llego primero a `main` y luego a `develop`.
+- Las features se integraron en `develop`.
+- Hubo conflicto intencional en `src/GestorAcademico.java` y fue resuelto.
+- Todos los commits cumplen el formato obligatorio.
+
+Comandos utiles:
 
 ```bash
 git log --graph --oneline --decorate --all
